@@ -5,6 +5,7 @@ cloud-discover-inverters
 cloud-log-level
 cloud-password
 cloud-region
+cloud-report-email
 cloud-username
 config
 consumption

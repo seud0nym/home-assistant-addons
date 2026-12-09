@@ -269,3 +269,4 @@ To use the Cloud API in `sigenergy2mqtt`, it is _strongly_ recommended that you 
 | `Username` | Your Sigenergy Cloud username. |
 | `Password` | Your Sigenergy Cloud password. |
 | `Discover Inverters` | Enable discovery of inverters. Usually leave this disabled because the cloud API does not at this time provide additional information to that provided by the Modbus interface. |
+| `Report Email` | The email address that statistics reports are sent to when the **Send Report** button on the Sigenergy Cloud device is pressed. There is no default: the **Report Period**, **Report Type** and **Send Report** controls are only published when this option is set. The report is built and emailed by Sigenergy, in the same way as reports requested in the mySigen app. |

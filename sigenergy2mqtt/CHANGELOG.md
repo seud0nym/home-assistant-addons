@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Added `Report Email` Cloud Configuration option. Statistics reports requested with the new **Send Report** button on the Sigenergy Cloud device are emailed to this address, and the report controls are only published when it is set
+
 ## [2026.11.26] - 2026-11-26
 
 > [!IMPORTANT]
