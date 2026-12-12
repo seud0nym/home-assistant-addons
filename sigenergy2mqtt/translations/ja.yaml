@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: インバーターを検出
         description: インバーターの検出を有効にします。現時点ではクラウド API が Modbus インターフェースで提供される情報以上の追加情報を提供しないため、通常は無効のままにしてください。
+      report_email:
+        name: レポート送信先メールアドレス
+        description: 「レポートを送信」ボタンでリクエストされた統計レポートの送信先となるメールアドレス。この設定が行われている場合にのみ、レポート関連のコントロールが表示されます。
   influxdb:
     name: InfluxDB 設定
     description: センサーデータを InfluxDB データベースに書き込むための設定。（これは Home Assistant の InfluxDB 統合とは異なり、有効なセンサーのみを公開し、繰り返しデータは公開しません。）

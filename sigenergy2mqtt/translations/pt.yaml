@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: Detetar inversores
         description: Ativar a deteção de inversores. Normalmente deve ficar desativado, porque a API da cloud não fornece atualmente informações adicionais às fornecidas pela interface Modbus.
+      report_email:
+        name: E-mail para relatórios
+        description: O endereço de e-mail para o qual são enviados os relatórios estatísticos solicitados através do botão «Enviar relatório». Os controlos do relatório só são publicados quando este campo estiver preenchido.
   influxdb:
     name: Configuração InfluxDB
     description: Configuração para escrever dados de sensores na sua base de dados InfluxDB. (Isto é diferente da integração do Home Assistant com InfluxDB, que apenas publica sensores ativados e não publica dados repetidos.)

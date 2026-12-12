@@ -222,6 +222,7 @@ add_cloud_parameters() {
         add_scalar_cmd_parameter --cloud-password "${CLOUD_PASSWORD}"
         add_boolean_cmd_parameter --cloud-accept-unofficial-api-risk "${CLOUD_ACCEPT_UNOFFICIAL_API_RISK}"
         add_boolean_cmd_parameter_from_config --cloud-discover-inverters 'cloud.discover_inverters'
+        add_value_cmd_parameter_from_config --cloud-report-email 'cloud.report_email'
         add_value_cmd_parameter_from_config --scan-interval-cloud 'scan_interval.cloud'
         if [[ -n "$count" && "$count" != "null" ]]; then
           for ((i=0; i<count; i++)); do

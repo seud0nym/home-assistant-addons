@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: Wechselrichter erkennen
         description: Erkennung von Wechselrichtern aktivieren. In der Regel deaktiviert lassen, da die Cloud-API derzeit keine zusätzlichen Informationen zu denen der Modbus-Schnittstelle liefert.
+      report_email:
+        name: Berichts-E-Mail
+        description: Die E-Mail-Adresse, an die die über die Schaltfläche „Bericht senden“ angeforderten Statistikberichte gesendet werden. Die Berichtssteuerelemente werden nur angezeigt, wenn diese Angabe gemacht wurde.
   influxdb:
     name: InfluxDB-Konfiguration
     description: Konfiguration zum Schreiben von Sensordaten in Ihre InfluxDB-Datenbank. (Dies unterscheidet sich von der Home Assistant-Integration mit InfluxDB, die nur aktivierte Sensoren veröffentlicht und keine wiederholenden Daten sendet.)

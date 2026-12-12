@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: Découvrir les onduleurs
         description: Activer la découverte des onduleurs. À laisser généralement désactivé, car l'API cloud ne fournit actuellement pas d'informations supplémentaires par rapport à celles de l'interface Modbus.
+      report_email:
+        name: E-mail des rapports
+        description: Adresse e-mail à laquelle sont envoyés les rapports statistiques demandés via le bouton « Envoyer le rapport ». Les commandes de rapport ne sont publiées que lorsque ce champ est renseigné.
   influxdb:
     name: Configuration InfluxDB
     description: Configuration pour écrire les données des capteurs dans votre base de données InfluxDB. (Ceci est différent de l'intégration Home Assistant avec InfluxDB, qui ne publie que les capteurs activés et ne publie pas les données répétitives.)

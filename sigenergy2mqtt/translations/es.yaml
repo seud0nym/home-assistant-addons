@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: Descubrir inversores
         description: Habilitar el descubrimiento de inversores. Normalmente se deja deshabilitado porque la API de la nube no proporciona por ahora información adicional a la que ofrece la interfaz Modbus.
+      report_email:
+        name: Correo electrónico para informes
+        description: Dirección de correo electrónico a la que se envían los informes estadísticos solicitados mediante el botón «Enviar informe». Los controles del informe solo se publican cuando se ha configurado este campo.
   influxdb:
     name: Configuración de InfluxDB
     description: Configuración para escribir datos de sensores en su base de datos InfluxDB. (Esto es diferente a la integración de Home Assistant con InfluxDB, que solo publica sensores habilitados y no publica datos repetidos.)

@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: Omvormers detecteren
         description: Detectie van omvormers inschakelen. Laat dit meestal uitgeschakeld, omdat de cloud-API op dit moment geen aanvullende informatie biedt ten opzichte van de Modbus-interface.
+      report_email:
+        name: Rapport-e-mail
+        description: Het e-mailadres waarnaar statistische rapporten worden verzonden wanneer op de knop ‘Rapport verzenden’ wordt geklikt. De rapportinstellingen worden alleen weergegeven wanneer dit is ingesteld.
   influxdb:
     name: InfluxDB-configuratie
     description: Configuratie voor het schrijven van sensorgegevens naar uw InfluxDB-database. (Dit is anders dan de Home Assistant-integratie met InfluxDB, die alleen ingeschakelde sensoren publiceert en geen herhalende gegevens publiceert.)
