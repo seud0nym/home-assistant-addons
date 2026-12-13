@@ -22,7 +22,7 @@ Follow these steps to get the app repository installed on your system:
 A beta channel is available for testing new features and bug fixes before stable releases. Beta apps require **Advanced Mode** enabled in your Home Assistant profile.
 
 > [!IMPORTANT]
-> Stable and beta releases do _not_ share configuration. If you have configured an app through the `addon_configs` directory, you _must_ update the directory contents for both the stable and beta releases if you switch between them.
+> Stable and beta releases do _not_ share configuration. You _must_ copy the configuration from the stable version to the beta before starting it. If you have configured an app through the `addon_configs` directory, you _must_ update the directory contents for both the stable and beta releases if you switch between them.
 
 ### Automatic
 
