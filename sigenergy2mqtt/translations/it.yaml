@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: Rileva inverter
         description: Abilita il rilevamento degli inverter. Di solito va lasciato disabilitato perché l'API cloud al momento non fornisce informazioni aggiuntive rispetto a quelle dell'interfaccia Modbus.
+      report_email:
+        name: E-mail per i report
+        description: L'indirizzo e-mail a cui vengono inviati i report statistici richiesti tramite il pulsante «Invia report». I controlli relativi ai report vengono pubblicati solo quando questo campo è compilato.
   influxdb:
     name: Configurazione InfluxDB
     description: Configurazione per scrivere i dati dei sensori nel database InfluxDB. (Questo è diverso dall'integrazione di Home Assistant con InfluxDB, che pubblica solo i sensori abilitati e non pubblica dati ripetuti.)

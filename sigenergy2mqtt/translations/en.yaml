@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: Discover Inverters
         description: Enable discovery of inverters. Usually leave this disabled because the cloud API does not at this time provide additional information to that provided by the Modbus interface.
+      report_email:
+        name: Report Email
+        description: The email address that statistics reports requested with the Send Report button are sent to. The report controls are only published when this is set.
   influxdb:
     name: InfluxDB Configuration
     description: Configuration for writing sensor data to your InfluxDB database. (This is different to the Home Assistant integration with InfluxDB, which only publishes enabled sensors, and does not publish repeating data.)

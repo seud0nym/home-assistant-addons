@@ -1,12 +1,100 @@
 # Changelog
 
+## [2026.12.13b3] - 2026-12-13
+
+### Fixed
+
+- Statistics reports sent with the Send Report button now have the same columns as reports emailed by the mySigen app, which chooses them from the plant's equipment. The From EVDC and To EVDC columns (From/To EVDC in power reports) are included when the plant has a DC charger, To EVAC (EVAC Charging Power) when it has an AC charger, and 3rd Inv Production only when it has a third-party inverter, in the app's column order. The Revenue heading now shows the station currency, e.g. `Revenue(A$)`
+
+---
+
+## [2026.12.12] - 2026-12-12
+
+### Added
+
+- Added the undocumented Inverter Running State 9 (Dormancy), reported when the battery is depleted and there is no PV ([#374)](https://github.com/seud0nym/sigenergy2mqtt/issues/374)))
+- Added a Send Report button, with Report Period (Today, Yesterday, This/Last Week, This/Last Month or This/Last Year) and Report Type (Energy or Power) selects, to the Cloud API Sigenergy Cloud device. It asks Sigenergy to email the statistics report, as the mySigen app does, so reports can be emailed automatically by a Home Assistant automation. Reports go to the new `Report Email` Cloud Configuration option, and the report controls are only published when it is set
+- Added Start Charging and Stop Charging buttons to the Sigenergy Cloud DC Charger device. They send the same mySigen cloud command as the app's Start/Stop button, as an alternative to the Modbus DC Charger Stop/Start buttons, which with some vehicles end the session so that charging cannot be restarted without replugging ([#384)](https://github.com/seud0nym/sigenergy2mqtt/issues/384)))
+
+### Changed
+
+- Cloud API requests now identify as mySigen web app 4.4.0 (was 4.2.0) with current browser headers, and send a per-session `Sg-Session` identifier as the app does
+- `SIGENERGY2MQTT_SANITY_CHECK_FAILURES_INCREMENT` environment variable now defaults to `true`, so sensors that repeatedly fail their sanity check are disabled once they reach their `max-failures` threshold. Set it to `false` if excessive sanity check failures are causing sensors to be disabled ([#374)](https://github.com/seud0nym/sigenergy2mqtt/issues/374)))
+- Updated pycryptodome from 4.5.0 to 4.7.0
+- Updated pydantic-settings from 2.16.3 to 2.16.4
+- Updated pymodbus from 3.16.2 to 3.16.3
+
+### Fixed
+
+- Fixed parent/child discovery cleanup ordering: empty-parent rediscovery updates children before parent attribute cleanup, while explicit cleanup pre-clears descendant availability ([#379)](https://github.com/seud0nym/sigenergy2mqtt/issues/379)))
+- Fixed MQTT health checks treating old publish and ACK timestamps as proof of an unacknowledged publish; checks now use tracked pending publishes ([#379)](https://github.com/seud0nym/sigenergy2mqtt/issues/379)))
+- Fixed cloud date/time readings being dropped or misclassified; valid dates and clocks from the same response are published as text without numeric metadata ([#379)](https://github.com/seud0nym/sigenergy2mqtt/issues/379)))
+- Sensors failing their sanity check no longer cause the health status to become degraded ([#374)](https://github.com/seud0nym/sigenergy2mqtt/issues/374)))
+- The /health endpoint always returned mqtt_connected and modbus_connected as null instead of actual state ([#378)](https://github.com/seud0nym/sigenergy2mqtt/issues/378)))
+- Writes to the PCS power dispatch registers (Active/Reactive Power Fixed Adjustment, Active Power Percentage Adjustment, Q/S Adjustment, Power Factor Adjustment and their per-phase equivalents) were refused when Remote EMS Control Mode *was* PCS Remote Control Mode, and accepted in every other mode. They are now accepted in PCS Remote Control Mode, refused in other modes unless `Disable Remote EMS Checks` is set, and a successful write to Remote EMS Control Mode is used for this check immediately rather than waiting for the next scan ([#382)](https://github.com/seud0nym/sigenergy2mqtt/issues/382)))
+- DC Charger vehicle sensors are no longer monitored so that they do not report as overdue when vehicle not connected
+- Spurious `no acknowledgement of publish_discovery_async received??` log warnings when Home Assistant comes online. Acknowledgements that arrived late in the wait were reported as missing, child devices republished discovery and sensor states that their parent device had already republished, and per-sensor availability and attribute publishes blocked the event loop while waiting for the broker ([#389)](https://github.com/seud0nym/sigenergy2mqtt/issues/389)))
+
+---
+
+## [2026.11.26] - 2026-11-26
+
+> [!IMPORTANT]
+> **Note for Cloud DC Charger Beta testers** The Cloud API Surplus PV Priority setting has moved from the DC Charger device to the Sigenergy Cloud device and is renamed Site PV Surplus Priority, because it applies to the entire site rather than one charger (the mySigen app warns of this when it is changed). It replaces the previous entity, which can be deleted from Home Assistant (Thanks @sam-ward)
+
+### Added
+
+- Added support for Sigenergy Modbus Protocol V2.10 (2026-11-03):
+  - Added Phase A/B/C Current and Phase A/B/C Voltage sensors to the Grid Sensor device, measured at the grid sensor (registers 30292-30302). Only SigenStor and Sigen Hybrid systems support these, so they are not published for PV inverter plants
+  - Added the Reactive Power Regulation Gradient setting (register 40160), the percentage of rated power adjusted per second for reactive power
+  - Added the Remote EMS Power Limit Global Enable switch (register 40162, hybrid inverter plants only). It is hidden when `Disable Remote EMS Checks` is set, like the Remote EMS switch
+- Added a Cloud API DC Charger device for each DC charger, with mySigen charging settings, weekly/monthly/lifetime energy, status, OCPP connection and server details, V2X discharge settings and primary vehicle ([#355)](https://github.com/seud0nym/sigenergy2mqtt/issues/355)))
+- Added Cloud API DC Charger live charging sensors for charging power, vehicle SOC, session energy and SECC run state ([#355)](https://github.com/seud0nym/sigenergy2mqtt/issues/355)))
+- Added `Clear Sensor Validation Cache` Advanced Option to clear the persisted sensor validation cache at startup and probe every sensor again
+- Added MQTT client online/offline Last Will status topics and included them in Home Assistant entity availability, so entities become unavailable when sigenergy2mqtt loses its connection or stops unexpectedly
+
+### Changed
+
+- New Instant Manual Control Mode and Duration values are published immediately when written instead of waiting for the next repeated-state publish interval ([#362)](https://github.com/seud0nym/sigenergy2mqtt/issues/362)))
+- A second `SIGINT` or `SIGTERM` during shutdown now forces an immediate exit
+- Bumped Docker base python image from 3.14-alpine3.24 to 3.15-alpine3.24
+- Updated pycryptodome from 4.3.0 to 4.5.0
+- Updated pydantic from 2.14.3 to 2.14.4
+- On Modbus Protocol V2.10 systems whose firmware supports the Remote EMS Power Limit Global Enable register, Max Charging Limit, Max Discharging Limit and PV Max Power Limit are available in Home Assistant when either Remote EMS or Remote EMS Power Limit Global Enable is on, which is when Sigenergy applies them. The Remote EMS Control Mode no longer matters. Otherwise the values are kept but not applied. On earlier protocol versions, or when the firmware does not support that register, they are only available when Remote EMS is enabled and in the matching Remote EMS control mode, except on firmware SPC113 to SPC116 where they apply globally
+- Max Charging Limit, Max Discharging Limit and PV Max Power Limit once again require Remote EMS (and the matching Remote EMS control mode) on firmware SPC117 and later that does not support Remote EMS Power Limit Global Enable. Sigenergy reverted the global behaviour introduced in SPC113 in SPC117, so the limits were shown as writeable but had no effect. The `Disable Remote EMS Checks` option is no longer ignored on these firmware versions
+
+### Fixed
+
+- Fixed transient Modbus validation errors permanently marking sensors unsupported; cached unsupported sensors are now probed again, and validation requires repeated confirmation
+- Fixed the dashboard Cell Temperature gauge being empty when plant-level Average Cell Temperature is unavailable; it now falls back to inverter averages ([#363)](https://github.com/seud0nym/sigenergy2mqtt/issues/363)))
+- Fixed Cloud API requests hanging for up to five minutes, and made Cloud API outages report promptly with a useful error
+- Fixed DC charger weekly/monthly charged energy getting stuck after a period reset when the first new reading was not exactly zero ([#355)](https://github.com/seud0nym/sigenergy2mqtt/issues/355)))
+- Fixed sensor scan groups stopping permanently after non-Modbus errors, worker threads crashing when Modbus became unreachable during startup, and DC charger initialization failures preventing startup
+- Fixed startup and recovery failures with unavailable Modbus hosts or MQTT brokers, refused MQTT reconnects, shutdown signals received during device creation/restart, and `SIGHUP` reloading configuration before worker threads stopped
+- Fixed worker-thread crashes and MQTT connection failures exiting with success status, so restart-on-failure service managers can recover them
+- Fixed MQTT command handling errors being discarded without logging and removed excess pymodbus frame dumps from error logs
+- Fixed PVOutput uploads stopping after unexpected responses, and corrected `l/l-avg` to report calculated line-to-line voltage (omitting it when a phase voltage is unavailable)
+- Fixed daily accumulation sensors carrying the previous day's total across a restart on a later day, and made persistent state writes atomic with MQTT fallback for empty or corrupt files
+- Fixed Home Assistant discovery blocking device event loops on persistent-state operations; runtime discovery now uses the asynchronous state-store API
+- Fixed Inverter Power Factor being read as unsigned instead of signed, and fixed inverter writes truncating values instead of rounding them
+- Fixed Active/Reactive Power Fixed Adjustment Target Value ranges, which were off by orders of magnitude
+- Fixed energy-profile limit writes interleaving with Site PV Surplus Priority writes, and unlocked grid sensor registers after a simulated grid outage
+- Fixed InfluxDB backlog handling so oversized retries can drain in batch-sized chunks; writes are serialized and bounded, in-flight batches survive cancellation, shutdown flushes pending data, and initialization failures are reported as outages
+- Fixed saved timer state using the time a queued write eventually ran instead of the time the save was requested; ordered timer flushes with resets and preserved queued writes when a newer save was held back
+
+### Removed
+
+- Removed the PSS and PID devices, which Sigenergy has removed from Modbus Protocol V2.10. These were commercial products. Auto-discovery no longer probes for PSS or PID devices
+
+---
+
 ## [2026.11.23b2] - 2026-11-23
 
 ### Added
 
 - Added the `Clear Sensor Validation Cache` option to Advanced Settings. When enabled, the next start passes `--clear-validation-cache` to sigenergy2mqtt, so every sensor is checked again for support, and the option is then reset to off so the cache is not cleared on later starts
-- Added a Cloud API DC Charger device for each DC charger, with the Charging Mode (Fast Charging, PV Surplus Charging or Sigen AI Mode), Battery Boost, Battery Boost Cut-off SOC and Surplus PV Priority (DC Charger First or Battery First) settings from the mySigen app, and the charger's weekly, monthly and lifetime charged energy, status, OCPP link status and server URL, V2X discharge settings and primary vehicle (#355)
-- Added Charging Power (negative while discharging to the vehicle), Vehicle SOC, Session Charged Energy and SECC Run State sensors to the Cloud API DC Charger device. These come from an endpoint that has not yet been captured during a charging session, so their meanings follow another integration using the same API and may need correcting (#355)
+- Added a Cloud API DC Charger device for each DC charger, with the Charging Mode (Fast Charging, PV Surplus Charging or Sigen AI Mode), Battery Boost, Battery Boost Cut-off SOC and Surplus PV Priority (DC Charger First or Battery First) settings from the mySigen app, and the charger's weekly, monthly and lifetime charged energy, status, OCPP link status and server URL, V2X discharge settings and primary vehicle ([#355)](https://github.com/seud0nym/sigenergy2mqtt/issues/355)))
+- Added Charging Power (negative while discharging to the vehicle), Vehicle SOC, Session Charged Energy and SECC Run State sensors to the Cloud API DC Charger device. These come from an endpoint that has not yet been captured during a charging session, so their meanings follow another integration using the same API and may need correcting ([#355)](https://github.com/seud0nym/sigenergy2mqtt/issues/355)))
 
 ### Fixed
 
@@ -16,10 +104,10 @@
 - Fixed the final service command being started with an unquoted parameter list
 - Secrets are now also redacted from the log when the name contains `secret` or `credential`, and legacy option values are logged correctly when they contain spaces
 - Fixed a sensor being permanently marked as unsupported (and shown as "Unsupported" on the Diagnostics page, with dashboard gauges such as Cell Temperature left empty) after the device returned a transient ILLEGAL DATA ADDRESS response during startup validation. A response is now only believed if it is repeated on up to three reads, and the result is no longer trusted blindly on later startups: sensors cached as unsupported are read again, so a wrong result corrects itself, as are sensors that the cache has not seen before (for example, those added by a software update). The cache is rewritten once on the first startup after upgrading
-- Fixed the dashboard Cell Temperature gauge being empty on systems whose firmware does not support the plant-level Average Cell Temperature register; it now shows the average of the inverters' Average Cell Temperature sensors instead (#363). Each inverter's average cell temperature is also shown in its device details
+- Fixed the dashboard Cell Temperature gauge being empty on systems whose firmware does not support the plant-level Average Cell Temperature register; it now shows the average of the inverters' Average Cell Temperature sensors instead ([#363)](https://github.com/seud0nym/sigenergy2mqtt/issues/363))). Each inverter's average cell temperature is also shown in its device details
 - Fixed a stalled Cloud API request blocking cloud sensor updates for up to 5 minutes without any error being reported, while every cloud topic was logged as overdue. Cloud API requests now time out after 30 seconds (10 seconds to connect), so the outage is reported promptly, and its message is no longer empty (`CloudControlUnavailableError('')`)
 - Overdue cloud topics are logged at DEBUG level while a Cloud API outage is being reported
-- Fixed a new Instant Manual Control Mode or Duration value taking about a minute (the `repeated-state-publish-interval`) to appear in Home Assistant, which caused scripts waiting for the value before turning on Instant Manual Control to time out. A value replaced within that minute was never published at all. New values are now published as soon as they are set, without waiting for the Cloud API (#362)
+- Fixed a new Instant Manual Control Mode or Duration value taking about a minute (the `repeated-state-publish-interval`) to appear in Home Assistant, which caused scripts waiting for the value before turning on Instant Manual Control to time out. A value replaced within that minute was never published at all. New values are now published as soon as they are set, without waiting for the Cloud API ([#362)](https://github.com/seud0nym/sigenergy2mqtt/issues/362)))
 - Fixed a sensor scan group silently and permanently stopping its updates when a sensor raised an error other than a Modbus exception. The error is now logged and the group retried
 - Fixed PVOutput uploads stopping until the next restart when PVOutput (or a proxy in front of it) returned a response without rate-limit headers or with an unexpected body
 - Fixed the process exiting with a success status when a worker thread crashed or the MQTT broker refused the connection, which stopped service managers using restart-on-failure (such as the supplied systemd unit) from restarting it. It now exits with status 1
@@ -75,7 +163,7 @@
 - Fixed PVOutput upload verification logic for non-donators and error counting in diagnostics
 - Improved pymodbus 'Skipping' logging filter to catch the send:/recv: DEBUG level transport dump records before subsequent 'Repeating'  messages
 - Fixed handling of alarms that return invalid values
-- Implemented ±50 W power dead band logic in BatteryStatus to prevent flapping at extremes (#346)
+- Implemented ±50 W power dead band logic in BatteryStatus to prevent flapping at extremes ([#346)](https://github.com/seud0nym/sigenergy2mqtt/issues/346)))
 - Fixed accumulation sensors using stale source samples when repeated publishes were suppressed; daily resets now follow successful read times across midnight
 - Fixed sensor scan groups retrying every 0.1 seconds (and logging an error each time) while the MQTT broker was unreachable; failed sensors now wait for their next scan interval
 - Fixed every pymodbus log message being written twice (once in pymodbus' own format)
@@ -400,7 +488,7 @@
 ### Changed
 
 - Refactored state persistence (where transient states are saved to disk and restored after a restart) to use MQTT retained messages so that state can be restored even if the app is moved to another host after, for example, a hardware failure, or to migrate more easily from one installation method to another such as a Linux install to Docker, or Docker to Home Assistant add-on, without having to find and restore the state directory
-- Allow PVOutput extended v7-v12 fields and the temperature source to be backed by Home Assistant sensors when running as a Home Assistant add-on, or by explicit MQTT topics (in addition to using sensor class names or entity ids for v7-v12)([#168](https://github.com/seud0nym/sigenergy2mqtt/discussions/168))
+- Allow PVOutput extended v7-v12 fields and the temperature source to be backed by Home Assistant sensors when running as a Home Assistant add-on, or by explicit MQTT topics (in addition to using sensor class names or entity ids for v7-v12) ([#168](https://github.com/seud0nym/sigenergy2mqtt/discussions/168))
 - Upgraded `pymodbus` from 3.12.1 to 3.13.0
 
 ### Fixed
@@ -426,7 +514,7 @@ _NOTE: Includes all changes from the 2026.3.21b2 beta release_
 
 ### Fixed
 
-- Updated and renamed several environment variables in documentation, and added unit test to verify documentation coverage for constants. (#151)
+- Updated and renamed several environment variables in documentation, and added unit test to verify documentation coverage for constants. ([#151)](https://github.com/seud0nym/sigenergy2mqtt/issues/151)))
 - Return None instead of 0 when no state is available for derived sensors
 - Fixed naming convention for multiple Modbus host installations
 

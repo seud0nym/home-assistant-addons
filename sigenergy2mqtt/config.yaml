@@ -141,6 +141,7 @@ schema:
     password: "password?"
     accept_unofficial_api_risk: "bool"
     discover_inverters: "bool"
+    report_email: "email?"
   #region  Deprecated options left in for backward compatibility. The run script will migrate them to their replacements if found.
   consumption_method: "list(Calculated|Total Load|General Load)?"
   debug_sensor: "str?"
@@ -195,6 +196,6 @@ schema:
 services:
   - "mqtt:want"
 slug: sigenergy2mqtt
-url: "https://github.com/seud0nym/home-assistant-addons/tree/beta/sigenergy2mqtt"
-version: "2026.11.23b2"
+url: "https://github.com/seud0nym/home-assistant-addons/tree/alpha/sigenergy2mqtt"
+version: "2026.12.13b3"
 stage: experimental

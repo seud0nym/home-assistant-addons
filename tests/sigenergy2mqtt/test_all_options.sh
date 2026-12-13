@@ -69,6 +69,7 @@ cloud:
     password: "test_cloud_password"
     accept_unofficial_api_risk: true
     discover_inverters: true
+    report_email: "test@report.email"
 manual_config:
     accharger_device_id: 2,4
     dccharger_device_id: 1
@@ -251,6 +252,7 @@ declare -A ASSERTIONS=(
     ["cloud-password"]="test_cloud_password"
     ["cloud-accept-unofficial-api-risk"]="true"
     ["cloud-discover-inverters"]="true"
+    ["cloud-report-email"]="test@report.email"
     ["publish-metrics"]="true"
 )
 #endregion

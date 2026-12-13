@@ -221,6 +221,9 @@ configuration:
       discover_inverters:
         name: 发现逆变器
         description: 启用逆变器发现。通常保持禁用，因为云端 API 目前不提供 Modbus 接口之外的额外信息。
+      report_email:
+        name: 报告电子邮箱
+        description: 点击“发送报告”按钮时，统计报告将发送至此电子邮箱地址。只有设置此项后，报告控件才会显示。
   influxdb:
     name: InfluxDB 配置
     description: 用于将传感器数据写入 InfluxDB 数据库的配置。（这与 Home Assistant 的 InfluxDB 集成不同，后者仅发布启用的传感器，且不发布重复数据。）
