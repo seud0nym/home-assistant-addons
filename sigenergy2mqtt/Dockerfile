@@ -18,6 +18,18 @@ RUN rm -f /usr/bin/tempio
 
 # Mitigate Snyk findings for Alpine 3.24 and Python 3.15
 # - https://security.snyk.io/vuln/SNYK-ALPINE324-BUSYBOX-23200925
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-BUSYBOX-24446377
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-BUSYBOX-24446379
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-BUSYBOX-24543482
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-BUSYBOX-24543483
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-BUSYBOX-24543484
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-KRB5-24390820
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-KRB5-24390821
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-KRB5-24390822
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-KRB5-24390823
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-KRB5-24390824
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-KRB5-24390825
+# - https://security.snyk.io/vuln/SNYK-ALPINE324-KRB5-24390826
 # - https://security.snyk.io/vuln/SNYK-ALPINE324-LIBXML2-22636290
 # - https://security.snyk.io/vuln/SNYK-ALPINE324-LIBXML2-22994807
 # - https://security.snyk.io/vuln/SNYK-ALPINE324-LIBXML2-22994809
@@ -44,7 +56,7 @@ RUN rm -f /usr/bin/tempio
 # - https://security.snyk.io/vuln/SNYK-ALPINE324-OPENSSL-23221328
 # - https://security.snyk.io/vuln/SNYK-ALPINE324-OPENSSL-23221329
 RUN apk update && \
-    apk add --no-cache 'openssl>=3.5.9-r2' 'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1' 'busybox>=1.37.0-r32' 'libxml2>=2.13.9-r5'
+    apk add --no-cache 'openssl>=3.5.9-r2' 'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1' 'busybox>=1.37.0-r35' 'krb5-libs>=1.22.4-r0' 'libxml2>=2.13.9-r5'
 
 # Mitigate Snyk findings for Alpine 3.24 and Python 3.15 (sqlite fixed in 3.54.1-r0, not yet available)
 # sigenergy2mqtt does not use sqlite3, so remove sqlite-libs from the Python runtime dependencies
