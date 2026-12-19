@@ -78,6 +78,9 @@ configuration:
       imports:
         name: Habilitar cargas de importación
         description: Enviar datos de importación a PVOutput.
+      battery_power:
+        name: Origen de la potencia de la batería
+        description: El origen del valor de potencia de la batería enviado a PVOutput. 'lifetime' (predeterminado) se calcula a partir del cambio en la energía total cargada y descargada durante el intervalo de estado. 'instantaneous' es la potencia de la batería de la planta en el momento de la carga y es útil cuando los contadores de energía acumulada no están disponibles.
       eod_update:
         name: Habilitar carga de fin de día
         description: Si está habilitado, el pico de generación y los totales diarios de exportaciones e importaciones (si están habilitadas) se envían a PVOutput al final del día. Si está deshabilitado, estos valores se cargan con la misma frecuencia que las actualizaciones de estado.
