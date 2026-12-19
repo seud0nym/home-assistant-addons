@@ -4,7 +4,7 @@
 
 ### Added
 
-- Added support for the new `--pvoutput-battery-power` option, exposed as the `Battery Power Source` PVOutput option (`lifetime` or `instantaneous`)
+- Added support for the new `--pvoutput-battery-power` option, exposed as the `Battery Power Source` PVOutput option (`Lifetime` or `Instantaneous`)
 
 ---
 
