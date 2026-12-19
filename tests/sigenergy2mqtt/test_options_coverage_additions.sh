@@ -17,7 +17,7 @@ manual_config:
     host: 127.0.0.1
 pvoutput:
     api_key: test_key
-    battery_power: lifetime
+    battery_power: Lifetime
     enabled: true
     eod_update: false
     system_id: 12345

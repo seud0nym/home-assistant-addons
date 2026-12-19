@@ -81,7 +81,7 @@ schema:
     consumption: "bool"
     exports: "bool"
     imports: "bool"
-    battery_power: "list(lifetime|instantaneous)?"
+    battery_power: "list(Lifetime|Instantaneous)?"
     eod_update: "bool"
     voltage: "list(Phase A|Phase B|Phase C|Line to Neutral Average|Line to Line Average|PV Average)"
     ext_v7: "str?"
