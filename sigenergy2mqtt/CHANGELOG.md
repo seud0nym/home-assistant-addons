@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Added support for the new `--pvoutput-battery-power` option, exposed as the `Enable Battery Power Uploads` PVOutput option
+
 ## [2026.12.12] - 2026-12-12
 
 ### Added

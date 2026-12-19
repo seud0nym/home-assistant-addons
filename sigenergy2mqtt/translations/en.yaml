@@ -78,6 +78,9 @@ configuration:
       imports:
         name: Enable Imports Uploads
         description: Enable sending import data to PVOutput.
+      battery_power:
+        name: Enable Battery Power Uploads
+        description: Enable sending battery power data to PVOutput (requires a current PVOutput donation).
       eod_update:
         name: Enable End-of-Day Upload
         description: If enabled, peak generation and the daily totals for exports and imports (if enabled) are sent to PVOutput at end of day. If disabled, these values are uploaded on the same schedule as status updates.

@@ -31,6 +31,7 @@ options:
     consumption: false
     exports: true
     imports: true
+    battery_power: true
     eod_update: true
     voltage: "Line to Neutral Average"
   mqtt: {}
@@ -81,6 +82,7 @@ schema:
     consumption: "bool"
     exports: "bool"
     imports: "bool"
+    battery_power: "bool"
     eod_update: "bool"
     voltage: "list(Phase A|Phase B|Phase C|Line to Neutral Average|Line to Line Average|PV Average)"
     ext_v7: "str?"

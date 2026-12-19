@@ -96,6 +96,7 @@ persistence-sync-timeout
 publish-metrics
 publish-runtime-config
 pvoutput-api-key
+pvoutput-battery-power
 pvoutput-consumption
 pvoutput-enabled
 pvoutput-exports

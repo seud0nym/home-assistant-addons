@@ -564,8 +564,8 @@ add_pvoutput_parameters() {
       add_boolean_cmd_parameter --pvoutput-enabled true
       add_scalar_cmd_parameter --pvoutput-api-key "${PVOUTPUT_API_KEY}"
       add_value_cmd_parameter --pvoutput-system-id "${PVOUTPUT_SYSTEM_ID}"
-      for OPTION in pvoutput.consumption pvoutput.exports pvoutput.imports; do
-        add_boolean_cmd_parameter_from_config --pvoutput-${OPTION#pvoutput.} "${OPTION}"
+      for OPTION in pvoutput.consumption pvoutput.exports pvoutput.imports pvoutput.battery_power; do
+        add_boolean_cmd_parameter_from_config --pvoutput-$(echo "${OPTION#pvoutput.}" | tr _ -) "${OPTION}"
       done
       case "$(bashio::config 'pvoutput.voltage')" in
         "Phase A")                  add_value_cmd_parameter --pvoutput-voltage phase-a;;
