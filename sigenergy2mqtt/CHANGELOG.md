@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Added support for the new `--pvoutput-battery-power` option, exposed as the `Battery Power Source` PVOutput option (`lifetime` or `instantaneous`)
+
+---
+
 ## [2026.12.13b3] - 2026-12-13
 
 ### Fixed

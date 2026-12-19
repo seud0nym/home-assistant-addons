@@ -577,7 +577,7 @@ add_pvoutput_parameters() {
       esac
       bashio::config.has_value 'pvoutput.eod_update' && PVOUTPUT_EOD_UPDATE=$(bashio::config 'pvoutput.eod_update') || PVOUTPUT_EOD_UPDATE='false'
       [[ "${PVOUTPUT_EOD_UPDATE}" != "true" ]] && add_value_cmd_parameter --pvoutput-output-hour -1
-      for OPTION in pvoutput.ext_v7 pvoutput.ext_v8 pvoutput.ext_v9 pvoutput.ext_v10 pvoutput.ext_v11 pvoutput.ext_v12 pvoutput.temp_topic; do
+      for OPTION in pvoutput.ext_v7 pvoutput.ext_v8 pvoutput.ext_v9 pvoutput.ext_v10 pvoutput.ext_v11 pvoutput.ext_v12 pvoutput.temp_topic pvoutput.battery_power; do
         add_value_cmd_parameter_from_config --$(echo "${OPTION}" | tr '._' '-') "${OPTION}"
       done
     else
