@@ -4,7 +4,7 @@
 
 ### Added
 
-- Added support for the new `--pvoutput-battery-power` option, exposed as the `Enable Battery Power Uploads` PVOutput option
+- Added support for the new `--pvoutput-battery-power` option, exposed as the `Battery Power Source` PVOutput option (`lifetime` or `instantaneous`)
 
 ## [2026.12.12] - 2026-12-12
 

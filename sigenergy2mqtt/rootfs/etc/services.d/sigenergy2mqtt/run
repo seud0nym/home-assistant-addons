@@ -564,8 +564,8 @@ add_pvoutput_parameters() {
       add_boolean_cmd_parameter --pvoutput-enabled true
       add_scalar_cmd_parameter --pvoutput-api-key "${PVOUTPUT_API_KEY}"
       add_value_cmd_parameter --pvoutput-system-id "${PVOUTPUT_SYSTEM_ID}"
-      for OPTION in pvoutput.consumption pvoutput.exports pvoutput.imports pvoutput.battery_power; do
-        add_boolean_cmd_parameter_from_config --pvoutput-$(echo "${OPTION#pvoutput.}" | tr _ -) "${OPTION}"
+      for OPTION in pvoutput.consumption pvoutput.exports pvoutput.imports; do
+        add_boolean_cmd_parameter_from_config --pvoutput-${OPTION#pvoutput.} "${OPTION}"
       done
       case "$(bashio::config 'pvoutput.voltage')" in
         "Phase A")                  add_value_cmd_parameter --pvoutput-voltage phase-a;;
@@ -577,7 +577,7 @@ add_pvoutput_parameters() {
       esac
       bashio::config.has_value 'pvoutput.eod_update' && PVOUTPUT_EOD_UPDATE=$(bashio::config 'pvoutput.eod_update') || PVOUTPUT_EOD_UPDATE='false'
       [[ "${PVOUTPUT_EOD_UPDATE}" != "true" ]] && add_value_cmd_parameter --pvoutput-output-hour -1
-      for OPTION in pvoutput.ext_v7 pvoutput.ext_v8 pvoutput.ext_v9 pvoutput.ext_v10 pvoutput.ext_v11 pvoutput.ext_v12 pvoutput.temp_topic; do
+      for OPTION in pvoutput.ext_v7 pvoutput.ext_v8 pvoutput.ext_v9 pvoutput.ext_v10 pvoutput.ext_v11 pvoutput.ext_v12 pvoutput.temp_topic pvoutput.battery_power; do
         add_value_cmd_parameter_from_config --$(echo "${OPTION}" | tr '._' '-') "${OPTION}"
       done
     else

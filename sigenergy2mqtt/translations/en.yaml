@@ -79,8 +79,8 @@ configuration:
         name: Enable Imports Uploads
         description: Enable sending import data to PVOutput.
       battery_power:
-        name: Enable Battery Power Uploads
-        description: Enable sending battery power data to PVOutput (requires a current PVOutput donation).
+        name: Battery Power Source
+        description: The source of the battery power value sent to PVOutput. 'lifetime' (the default) is calculated from the change in lifetime charged and discharged energy over the status interval. 'instantaneous' is the plant Battery Power at the time of upload, and is useful when the lifetime energy counters are unavailable.
       eod_update:
         name: Enable End-of-Day Upload
         description: If enabled, peak generation and the daily totals for exports and imports (if enabled) are sent to PVOutput at end of day. If disabled, these values are uploaded on the same schedule as status updates.
