@@ -84,6 +84,7 @@ mqtt:
     username: test_mqtt_user
 pvoutput:
     api_key: b2d224a131574b6a96f3592741637ad82f4c1989
+    battery_power: instantaneous
     consumption: true
     enabled: true
     eod_update: true
@@ -219,6 +220,7 @@ declare -A ASSERTIONS=(
     ["SIGENERGY2MQTT_MQTT_PASSWORD"]="test_mqtt_password"
     ["mqtt-log-level"]="WARNING"
     ["pvoutput-api-key"]="b2d224a131574b6a96f3592741637ad82f4c1989"
+    ["pvoutput-battery-power"]="instantaneous"
     ["pvoutput-consumption"]="true"
     ["pvoutput-enabled"]="true"
     ["pvoutput-exports"]="true"

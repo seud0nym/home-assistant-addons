@@ -17,6 +17,7 @@ manual_config:
     host: 127.0.0.1
 pvoutput:
     api_key: test_key
+    battery_power: lifetime
     enabled: true
     eod_update: false
     system_id: 12345
@@ -43,6 +44,7 @@ declare -A ASSERTIONS=(
     ["pvoutput-enabled"]="true"
     ["pvoutput-api-key"]="test_key"
     ["pvoutput-system-id"]="12345"
+    ["pvoutput-battery-power"]="lifetime"
     ["pvoutput-voltage"]="phase-a"
     ["pvoutput-output-hour"]="-1"
     ["modbus-host"]="127.0.0.1"
