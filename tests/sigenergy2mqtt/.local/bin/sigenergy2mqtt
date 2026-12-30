@@ -42,8 +42,10 @@ while [[ $# -gt 0 ]]; do
                 exit 1
             fi
 
-            if [[ -n "${LIST_OPTS[$key]}" && -n "${SIGENERGY2MQTT_PARAMETERS[$key]}" ]]; then
-                SIGENERGY2MQTT_PARAMETERS["$key"]="${SIGENERGY2MQTT_PARAMETERS[$key]}|$value"
+            # As in the real CLI, a repeated option REPLACES the earlier value;
+            # multiple values must be supplied as one comma-separated list.
+            if [[ -n "${LIST_OPTS[$key]}" ]]; then
+                SIGENERGY2MQTT_PARAMETERS["$key"]="${value//,/|}"
             else
                 SIGENERGY2MQTT_PARAMETERS["$key"]="$value"
             fi
