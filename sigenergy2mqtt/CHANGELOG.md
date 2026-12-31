@@ -6,6 +6,10 @@
 
 - Added support for the new `--pvoutput-battery-power` option, exposed as the `Battery Power Source` PVOutput option (`Lifetime` or `Instantaneous`)
 
+### Fixed
+
+- Fixed only the last value being used when multiple Inverter, AC Charger or DC Charger device IDs, or multiple InfluxDB include or exclude sensors, were configured. For example, specifying inverter device IDs 1 and 2 resulted in only inverter 2 being used
+
 ---
 
 ## [2026.12.13b3] - 2026-12-13
