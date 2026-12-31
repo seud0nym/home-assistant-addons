@@ -78,6 +78,9 @@ configuration:
       imports:
         name: Import-Uploads aktivieren
         description: Importdaten an PVOutput senden.
+      battery_power:
+        name: Quelle der Batterieleistung
+        description: Die Quelle des an PVOutput gesendeten Batterieleistungswerts. 'lifetime' (Standard) wird aus der Änderung der insgesamt geladenen und entladenen Energie über das Statusintervall berechnet. 'instantaneous' ist die Batterieleistung der Anlage zum Zeitpunkt des Uploads und nützlich, wenn die Lifetime-Energiezähler nicht verfügbar sind.
       eod_update:
         name: Tagesend-Upload aktivieren
         description: Wenn aktiviert, werden die Spitzenerzeugung und die Tagessummen für Exporte und Importe (falls aktiviert) am Tagesende an PVOutput gesendet. Wenn deaktiviert, werden diese Werte nach dem gleichen Zeitplan wie die Status-Updates hochgeladen.

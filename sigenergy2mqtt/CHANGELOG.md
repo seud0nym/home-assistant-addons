@@ -1,5 +1,33 @@
 # Changelog
 
+## [2027.1.1] - 2027-01-01
+
+### Added
+
+- Added new `Battery Power Source` PVOutput option (`Lifetime` or `Instantaneous`)
+
+### Changed
+
+- Updated pycryptodome from 4.7.0 to 4.8.0
+
+### Fixed
+
+- Statistics reports sent with the Send Report button now have the same columns as reports emailed by the mySigen app, which chooses them from the plant's equipment. The From EVDC and To EVDC columns (From/To EVDC in power reports) are included when the plant has a DC charger, To EVAC (EVAC Charging Power) when it has an AC charger, and 3rd Inv Production only when it has a third-party inverter, in the app's column order. The Revenue heading now shows the station currency, e.g. `Revenue(A$)`
+- Environment variables and command line options now override the same setting in the configuration file, as documented. Previously, the configuration file value was used for most hyphenated settings (e.g. `pvoutput.output-hour`, `home-assistant.discovery-prefix`, `mqtt.tls-insecure`, `influxdb.batch-size`) and for every Home Assistant and Health Check setting. Sensor overrides from `SIGENERGY2MQTT_SENSOR_OVERRIDES_JSON` or `--debug-sensor` are now merged with those in the configuration file for each sensor, rather than being replaced by them (#397)
+- PVOutput generation, consumption and battery power calculated from lifetime energy counters are no longer omitted while the counter is unchanged (e.g. no grid import while self-sufficient). An unchanged value is only re-published every `repeated-state-publish-interval`, so when that is longer than the scan interval the counter was treated as not updating, and the value was left out instead of being sent as 0
+- PVOutput consumption is now uploaded when `pvoutput.consumption` is `imported`. Previously no consumption value was sent with this setting, because the lifetime imported energy was not used to calculate consumption power (v4) (#399)
+- Fixed only the last value being used when multiple Inverter, AC Charger or DC Charger device IDs, or multiple InfluxDB include or exclude sensors, were configured. For example, specifying inverter device IDs 1 and 2 resulted in only inverter 2 being used
+
+---
+
+## [2026.12.13b3] - 2026-12-13
+
+### Fixed
+
+- Statistics reports sent with the Send Report button now have the same columns as reports emailed by the mySigen app, which chooses them from the plant's equipment. The From EVDC and To EVDC columns (From/To EVDC in power reports) are included when the plant has a DC charger, To EVAC (EVAC Charging Power) when it has an AC charger, and 3rd Inv Production only when it has a third-party inverter, in the app's column order. The Revenue heading now shows the station currency, e.g. `Revenue(A$)`
+
+---
+
 ## [2026.12.12] - 2026-12-12
 
 ### Added

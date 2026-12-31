@@ -78,6 +78,9 @@ configuration:
       imports:
         name: インポートアップロードを有効化
         description: インポートデータを PVOutput に送信します。
+      battery_power:
+        name: バッテリー電力のソース
+        description: PVOutput に送信されるバッテリー電力値のソース。'lifetime'(デフォルト)は、ステータス間隔中の累積充電量・放電量の変化から算出されます。'instantaneous' はアップロード時点のプラントのバッテリー電力で、累積エネルギーカウンターが利用できない場合に便利です。
       eod_update:
         name: 日終アップロードを有効化
         description: 有効にすると、ピーク発電量とエクスポート・インポート（有効な場合）の日次合計が、一日の終わりに PVOutput へ送信されます。無効にすると、これらの値はステータス更新と同じスケジュールでアップロードされます。

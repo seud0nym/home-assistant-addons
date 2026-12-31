@@ -78,6 +78,9 @@ configuration:
       imports:
         name: 启用导入上传
         description: 向 PVOutput 发送导入数据。
+      battery_power:
+        name: 电池功率来源
+        description: 发送到 PVOutput 的电池功率值的来源。'lifetime'(默认)根据状态间隔内累计充电量和放电量的变化计算。'instantaneous' 是上传时电站的电池功率,在累计能量计数器不可用时很有用。
       eod_update:
         name: 启用日终上传
         description: 启用后，峰值发电量以及导出和导入（如已启用）的每日总计将在一天结束时发送到 PVOutput。禁用后，这些值将按与状态更新相同的时间表上传。

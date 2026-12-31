@@ -78,6 +78,9 @@ configuration:
       imports:
         name: 가져오기 업로드 활성화
         description: PVOutput에 가져오기 데이터 전송.
+      battery_power:
+        name: 배터리 전력 소스
+        description: PVOutput에 전송되는 배터리 전력 값의 소스입니다. 'lifetime'(기본값)은 상태 간격 동안 누적 충전량 및 방전량의 변화로 계산됩니다. 'instantaneous'는 업로드 시점의 플랜트 배터리 전력이며, 누적 에너지 카운터를 사용할 수 없을 때 유용합니다.
       eod_update:
         name: 일말 업로드 활성화
         description: 활성화하면 피크 발전량과 내보내기·가져오기(활성화된 경우)의 일일 합계가 하루가 끝날 때 PVOutput으로 전송됩니다. 비활성화하면 이 값들은 상태 업데이트와 동일한 일정으로 업로드됩니다.

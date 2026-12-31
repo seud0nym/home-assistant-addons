@@ -78,6 +78,9 @@ configuration:
       imports:
         name: Importuploads inschakelen
         description: Importgegevens naar PVOutput verzenden.
+      battery_power:
+        name: Bron van batterijvermogen
+        description: De bron van de batterijvermogenwaarde die naar PVOutput wordt verzonden. 'lifetime' (standaard) wordt berekend uit de verandering in de totaal geladen en ontladen energie over het statusinterval. 'instantaneous' is het batterijvermogen van de installatie op het moment van uploaden en is handig wanneer de levenslange energietellers niet beschikbaar zijn.
       eod_update:
         name: Einde-dag upload inschakelen
         description: Indien ingeschakeld worden de piekopwekking en de dagtotalen voor export en import (indien ingeschakeld) aan het einde van de dag naar PVOutput verzonden. Indien uitgeschakeld worden deze waarden geüpload volgens hetzelfde schema als de statusupdates.

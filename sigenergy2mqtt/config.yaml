@@ -81,6 +81,7 @@ schema:
     consumption: "bool"
     exports: "bool"
     imports: "bool"
+    battery_power: "list(Lifetime|Instantaneous)?"
     eod_update: "bool"
     voltage: "list(Phase A|Phase B|Phase C|Line to Neutral Average|Line to Line Average|PV Average)"
     ext_v7: "str?"
@@ -196,5 +197,6 @@ schema:
 services:
   - "mqtt:want"
 slug: sigenergy2mqtt
-url: "https://github.com/seud0nym/home-assistant-addons/tree/main/sigenergy2mqtt"
-version: "2026.12.12"
+url: "https://github.com/seud0nym/home-assistant-addons/tree/alpha/sigenergy2mqtt"
+version: "2027.1.1"
+stage: experimental
